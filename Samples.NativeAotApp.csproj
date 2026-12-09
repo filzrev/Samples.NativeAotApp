@@ -1,5 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
@@ -9,12 +8,31 @@
     <Nullable>enable</Nullable>
     <PublishAot>true</PublishAot>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
     <IlcOptimizationPreference>Speed</IlcOptimizationPreference>
     <OptimizationPreference>Speed</OptimizationPreference>
     <IlcGenerateStackTraceData>true</IlcGenerateStackTraceData>
     <StackTraceSupport>true</StackTraceSupport>
+	<!-- Failed: Specifying `native` -->
+	<!-- It's expanded to ILC: The 'native' instruction set expanded to +aes,+crc,+dotprod,+fp16,+lse,+neon,+rcpc,+rdma,+sha1,+sha2,+sha3,+sve,+sve2,+sve_aes,+sve_sha3,+sve_sm4 -->
     <IlcInstructionSet>native</IlcInstructionSet>
+
+	<!-- Failed: Explicitly specifying instruction sets -->
+	<!--<IlcInstructionSet>armv8.2-a,lse,sve,sve2,sve_aes,sve_sha3,sve_sm4</IlcInstructionSet>-->
+	  
+	<!-- Pass: Minimal instruction sets -->
+    <!--<IlcInstructionSet>armv8.2-a,lse</IlcInstructionSet>-->
+	  
+    <!-- Failed: Remove `sve_sha3` -->
+	<!--<IlcInstructionSet>armv8.2-a,lse,sve,sve2,sve_aes,sve_sm4</IlcInstructionSet>-->
+	  
+	<!-- Pass: Remove `sve_sm4` -->
+	<!--<IlcInstructionSet>armv8.2-a,lse,sve,sve2,sve_aes,sve_sha3</IlcInstructionSet>-->
   </PropertyGroup>
+
+  <ItemGroup>
+    <IlcArg Include="--verbose" />
+  </ItemGroup>
 
 </Project>
