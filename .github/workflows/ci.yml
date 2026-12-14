@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -49,6 +50,22 @@ jobs:
             rid: linux-arm64
             dotnet: 11.0.x
             tfm: net11.0
+          #- os: windows-latest
+          #  rid: win-x64
+          #  dotnet: 12.0.x
+          #  tfm: net12.0
+          - os: windows-11-arm
+            rid: win-arm64
+            dotnet: 12.0.x
+            tfm: net12.0
+          #- os: ubuntu-latest
+          #  rid: linux-x64
+          #  dotnet: 12.0.x
+          #  tfm: net12.0
+          - os: ubuntu-26.04-arm
+            rid: linux-arm64
+            dotnet: 12.0.x
+            tfm: net12.0
 
     env:
       PUBLISH_DIR: bin/Release/${{ matrix.tfm }}/${{ matrix.rid }}/publish
@@ -70,6 +87,7 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: ${{ matrix.dotnet }}
+          dotnet-quality: 'daily'
 
       #- name: Install NativeAOT prerequisites (Linux)
       #  if: runner.os == 'Linux'
